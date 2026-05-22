@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: stg_customers
+    description: Cleaned customer dimension from raw customer CSV data.
+    columns:
+      - name: customer_id
+        tests:
+          - not_null
+          - unique
+      - name: customer_name
+        tests:
+          - not_null
+      - name: country
+        tests:
+          - not_null
+
+  - name: stg_orders
+    description: Cleaned order fact staging model from raw order CSV data.
+    columns:
+      - name: order_id
+        tests:
+          - not_null
+          - unique
+      - name: order_date
+        tests:
+          - not_null
+      - name: customer_id
+        tests:
+          - not_null
+      - name: product_category
+        tests:
+          - not_null
+      - name: quantity
+        tests:
+          - not_null
+      - name: price
+        tests:
+          - not_null
